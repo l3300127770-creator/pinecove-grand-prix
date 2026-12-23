@@ -1,3 +1,13 @@
+// Pinecove Grand Prix — a hand-built pseudo-3D Canvas 2D kart racer for the make.fun best-game bounty.
+// Race eight AI rivals around the pine-ringed Pinecove circuit: drift the hairpins to
+// charge a boost, grab item boxes for shells, bananas and stars, and fight for the
+// podium over three laps. The game itself lives in game/ as plain static files that a
+// desktop browser loads fully offline (original Canvas 2D, no libraries, no network calls).
+// This entrypoint is the hand-in step only: it copies game/ and screenshots/ into the
+// output directory and writes dossier.json, the summary the judge reads, using the
+// vendored make.fun library below. The authored banner printed at startup names the
+// entry so a local run is unambiguous in the logs.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +31,13 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Authored entry identity for Pinecove Grand Prix, printed once per run.
+const ENTRY = { title: 'Pinecove Grand Prix', slug: 'pinecove-grand-prix', genre: 'pseudo-3D Canvas 2D kart racer' } as const;
+function entryBanner(): string {
+  return `${ENTRY.title} (${ENTRY.slug}) — ${ENTRY.genre}: packaging game/ and screenshots/ for the judge.`;
+}
+console.log(entryBanner());
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
